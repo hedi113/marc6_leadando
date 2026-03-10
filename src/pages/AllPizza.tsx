@@ -17,7 +17,7 @@ const AllPizza = () => {
   const [pizzak, setPizzak] = useState<Pizza[]>([]);
   const navigate = useNavigate();
   const [kosar, setKosar] = useState<number[]>(
-    JSON.parse(localStorage.getItem("kosar") ?? "[]"),
+    JSON.parse(localStorage.getItem("cart") ?? "[]"),
   );
   useEffect(() => {
     apiClient
@@ -70,7 +70,6 @@ const AllPizza = () => {
 
   return (
     <>
-      <Container>
         <Navbar
           bg="dark"
           data-bs-theme="dark"
@@ -90,7 +89,6 @@ const AllPizza = () => {
         <Row className="g-4" lg={"4"}>
           {pizzak.map((p) => generateCard(p))}
         </Row>
-      </Container>
     </>
   );
 };
